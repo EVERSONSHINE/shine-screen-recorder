@@ -1,0 +1,20 @@
+Shine Screen Recorder v2 - componentes de terceiros
+
+Python 3.14.7: Python Software Foundation. Consulte Python-LICENSE.txt.
+Codigo-fonte: https://www.python.org/downloads/release/python-3147/
+
+Qt 6.12.1, PySide6 6.12.1 e Shiboken6 6.12.1: The Qt Company Ltd. e contribuidores.
+Distribuidos sob LGPL-3.0. Os textos das licencas LGPL e GPL estao nesta pasta.
+Codigo-fonte do Qt: https://download.qt.io/official_releases/qt/6.12/6.12.1/single/
+Codigo-fonte de PySide6 e Shiboken6: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+Avisos de terceiros do Qt: https://doc.qt.io/qt-6/licenses-used-in-qt.html
+Os componentes Qt sao DLLs e extensoes separadas em _internal.
+O aplicativo permite o uso de bibliotecas modificadas com interface compativel,
+incluindo a engenharia reversa necessaria para depurar essas modificacoes.
+
+PyAudioWPatch 0.2.12.9: consulte PyAudioWPatch-LICENSE.txt.
+Codigo e metadados: https://pypi.org/project/PyAudioWPatch/0.2.12.9/
+PyInstaller 6.22.3: bootloader com excecao de distribuicao.
+Licenca e excecao: https://pyinstaller.org/en/v6.22.3/license.html
+
+FFmpeg e uma dependencia externa. Obtenha-o separadamente em https://ffmpeg.org/download.html .

@@ -12,6 +12,12 @@ Gravador de tela para Windows 11 x64, com interface em português do Brasil. Gra
 - Progresso de exportação medido pelo FFmpeg. Os arquivos brutos ficam disponíveis para recuperar a gravação se a exportação falhar.
 - Ações **Abrir vídeo**, **Abrir pasta** e **Copiar arquivo** para conferir e compartilhar o MP4.
 
+## Instalar no Windows
+
+1. Instale o FFmpeg no PowerShell com `winget install --id Gyan.FFmpeg --exact`. Se preferir, use um build para Windows indicado pelo projeto FFmpeg e coloque a pasta do `ffmpeg.exe` no PATH.
+2. Abra um PowerShell novo e confirme com `ffmpeg -version`.
+3. Baixe **ShineScreenRecorder-v2-Setup-FFmpeg-externo.exe** na [release v2.0.0](https://github.com/EVERSONSHINE/shine-screen-recorder/releases/tag/v2.0.0), execute o instalador e abra **Shine Screen Recorder v2** no menu Iniciar.
+
 ## Executar a partir do código
 
 Use Windows 11 x64, Python 3.14 x64 e um build Windows do FFmpeg com suporte a `gdigrab`, `libx264` e AAC. Instale o FFmpeg de uma fonte indicada pelo projeto e confirme que `ffmpeg.exe` está no PATH.
@@ -42,4 +48,4 @@ O destino padrão é a pasta **Vídeos** do Windows. Em caso de falha de exporta
 - [Histórico de versões](CHANGELOG.md)
 - [Dependências de terceiros e redistribuição](docs/TERCEIROS.md)
 
-Este repositório distribui o código e os arquivos de compilação. Gere os binários no seu ambiente conforme o guia.
+O repositório contém o código e os arquivos de compilação. O instalador público fica na página de releases.

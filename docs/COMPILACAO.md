@@ -36,3 +36,11 @@ python -m PyInstaller --onedir --windowed --noupx --name ShineScreenRecorder-v2 
 ```
 
 Para identidade de produção e envio à Microsoft Store, consulte o [guia MSIX](../msix/PUBLICAR.md).
+
+## Reproduzir o instalador público
+
+A release do GitHub usa FFmpeg fornecido pelo usuário. O PyInstaller deixa as bibliotecas de runtime como arquivos separados e o Inno Setup inclui o aplicativo e a pasta de licenças.
+
+1. Após instalar as dependências de desenvolvimento, execute `.\empacotar.ps1 -ExternalFfmpeg` no PowerShell.
+2. Em `build/release-notices/`, coloque uma cópia de [AVISOS-WINDOWS.txt](AVISOS-WINDOWS.txt), os arquivos de licença do Python e PyAudioWPatch das versões do build e os textos [LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.txt) e [GPL 3.0](https://www.gnu.org/licenses/gpl-3.0.txt).
+3. Execute `ISCC.exe /DExternalFfmpeg instalador.iss`. O resultado é `dist/ShineScreenRecorder-v2-Setup-FFmpeg-externo.exe`.

@@ -15,12 +15,14 @@ from capture_geometry import CaptureRect
 
 def find_ffmpeg():
     root = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
-    for candidate in (root / "ffmpeg.exe", root.parent / "ShineScreenRecorder" / "ffmpeg.exe"):
+    executable_folder = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else root
+    for candidate in (root / "ffmpeg.exe", executable_folder / "ffmpeg.exe",
+                      root.parent / "ShineScreenRecorder" / "ffmpeg.exe"):
         if candidate.is_file():
             return str(candidate)
     found = shutil.which("ffmpeg")
     if not found:
-        raise RuntimeError("FFmpeg indisponível. Coloque ffmpeg.exe na pasta do aplicativo.")
+        raise RuntimeError("FFmpeg indisponível. Instale o FFmpeg, inclua-o no PATH e reabra o aplicativo.")
     return found
 
 

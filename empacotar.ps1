@@ -1,18 +1,24 @@
 param(
     [string]$FfmpegPath = (Join-Path $PSScriptRoot '..\ShineScreenRecorder\ffmpeg.exe'),
-    [string]$DependencyPath
+    [string]$DependencyPath,
+    [switch]$ExternalFfmpeg
 )
 $ErrorActionPreference = 'Stop'
-$ffmpeg = (Resolve-Path -LiteralPath $FfmpegPath).Path
+$mode = if ($ExternalFfmpeg) { '--onedir' } else { '--onefile' }
+$dist = if ($ExternalFfmpeg) { Join-Path $PSScriptRoot 'build\release-payload' } else { Join-Path $PSScriptRoot 'dist' }
+$work = if ($ExternalFfmpeg) { Join-Path $PSScriptRoot 'build\release-app' } else { Join-Path $PSScriptRoot 'build' }
 $project = $PSScriptRoot
 $arguments = @(
-    '--noconfirm', '--clean', '--onefile', '--windowed', '--noupx',
+    '--noconfirm', '--clean', $mode, '--windowed', '--noupx',
     '--name', 'ShineScreenRecorder-v2',
-    '--workpath', (Join-Path $project 'build'),
-    '--distpath', (Join-Path $project 'dist'),
-    '--specpath', (Join-Path $project 'build'),
-    '--add-binary', "${ffmpeg};."
+    '--workpath', $work,
+    '--distpath', $dist,
+    '--specpath', $work
 )
+if (-not $ExternalFfmpeg) {
+    $ffmpeg = (Resolve-Path -LiteralPath $FfmpegPath).Path
+    $arguments += '--add-binary', "${ffmpeg};."
+}
 if ($DependencyPath) {
     $dependencies = (Resolve-Path -LiteralPath $DependencyPath).Path
     $arguments += '--paths', $dependencies
@@ -22,7 +28,8 @@ $arguments += (Join-Path $project 'app.py')
 if ($LASTEXITCODE -ne 0) {
     throw "O PyInstaller encerrou com código $LASTEXITCODE."
 }
-$exe = Join-Path $project 'dist\ShineScreenRecorder-v2.exe'
+$relative = if ($ExternalFfmpeg) { 'ShineScreenRecorder-v2\ShineScreenRecorder-v2.exe' } else { 'ShineScreenRecorder-v2.exe' }
+$exe = Join-Path $dist $relative
 if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {
     throw 'O executável esperado não foi criado.'
 }
