@@ -1,0 +1,2 @@
+PySide6-Essentials==6.12.1
+PyAudioWPatch==0.2.12.9
