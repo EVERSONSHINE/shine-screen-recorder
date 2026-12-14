@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 2.0.1
+
+- Novo ícone azul com lente e estrela de quatro pontas na janela, na bandeja, no executável e no instalador.
+
 ## 2.0.0
 
 - Interface desktop em PySide6 para Windows 11, com seleção de monitor e região em escala mista.

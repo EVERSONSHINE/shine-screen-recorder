@@ -8,9 +8,12 @@ $mode = if ($ExternalFfmpeg) { '--onedir' } else { '--onefile' }
 $dist = if ($ExternalFfmpeg) { Join-Path $PSScriptRoot 'build\release-payload' } else { Join-Path $PSScriptRoot 'dist' }
 $work = if ($ExternalFfmpeg) { Join-Path $PSScriptRoot 'build\release-app' } else { Join-Path $PSScriptRoot 'build' }
 $project = $PSScriptRoot
+$icon = Join-Path $project 'assets\shine-recorder.ico'
 $arguments = @(
     '--noconfirm', '--clean', $mode, '--windowed', '--noupx',
     '--name', 'ShineScreenRecorder-v2',
+    '--icon', $icon,
+    '--add-data', "${icon};assets",
     '--workpath', $work,
     '--distpath', $dist,
     '--specpath', $work

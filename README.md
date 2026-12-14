@@ -16,7 +16,7 @@ Gravador de tela para Windows 11 x64, com interface em português do Brasil. Gra
 
 1. Instale o FFmpeg no PowerShell com `winget install --id Gyan.FFmpeg --exact`. Se preferir, use um build para Windows indicado pelo projeto FFmpeg e coloque a pasta do `ffmpeg.exe` no PATH.
 2. Abra um PowerShell novo e confirme com `ffmpeg -version`.
-3. Baixe **ShineScreenRecorder-v2-Setup-FFmpeg-externo.exe** na [release v2.0.0](https://github.com/EVERSONSHINE/shine-screen-recorder/releases/tag/v2.0.0), execute o instalador e abra **Shine Screen Recorder v2** no menu Iniciar.
+3. Baixe o **instalador para Windows x64** na [release mais recente](https://github.com/EVERSONSHINE/shine-screen-recorder/releases/latest), execute o instalador e abra **Shine Screen Recorder v2** no menu Iniciar.
 
 ## Executar a partir do código
 

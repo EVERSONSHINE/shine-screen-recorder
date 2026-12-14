@@ -1,5 +1,5 @@
 #define ProductName "Shine Screen Recorder v2"
-#define AppVersion "2.0.0"
+#define AppVersion "2.0.1"
 #define AppExe "ShineScreenRecorder-v2.exe"
 
 [Setup]
@@ -11,6 +11,7 @@ AppId={{5C927AD5-0EFB-4F7A-8DCE-B9FCFF5A294C}
 AppName={#ProductName}
 AppVersion={#AppVersion}
 AppPublisher=Shine
+SetupIconFile=assets\shine-recorder.ico
 VersionInfoVersion={#AppVersion}
 VersionInfoDescription=Instalador do {#ProductName}
 DefaultDirName={localappdata}\Programs\ShineScreenRecorder-v2

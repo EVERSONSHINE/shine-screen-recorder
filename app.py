@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import QMimeData, QSettings, QSignalBlocker, QStandardPaths, Qt, QTimer, QUrl, Signal
-from PySide6.QtGui import QDesktopServices
+from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QHBoxLayout, QLabel, QMenu,
                                QMessageBox, QProgressBar, QPushButton, QStyle, QSystemTrayIcon,
                                QVBoxLayout, QWidget)
@@ -46,6 +46,10 @@ class RecorderWindow(QWidget):
     def __init__(self, settings=None):
         super().__init__()
         self.setWindowTitle("Shine Screen Recorder")
+        app_icon = QIcon(str(Path(__file__).resolve().parent / "assets" / "shine-recorder.ico"))
+        if app_icon.isNull():
+            app_icon = self.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay)
+        self.setWindowIcon(app_icon)
         self.setMinimumWidth(400)
         self.folder = Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.MoviesLocation))
         self.executor = ThreadPoolExecutor(max_workers=1)
@@ -63,7 +67,7 @@ class RecorderWindow(QWidget):
         self.region = None
         self.selector = None
         self.bar = RecordingBar(self.pause_resume, self.toggle)
-        self.tray = QSystemTrayIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay), self)
+        self.tray = QSystemTrayIcon(app_icon, self)
         self.menu = QMenu(self)
         self.tray_pause = self.menu.addAction("Pausar", self.pause_resume)
         self.tray_stop = self.menu.addAction("Parar", self.toggle)
